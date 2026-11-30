@@ -56,6 +56,12 @@ helm upgrade kellnr kellnr/kellnr
 
 ### Upgrade Notes
 
+#### Chart version 6.10.0
+
+- New optional settings `kellnr.banner.*` for a notice in the web UI. See
+  [Banner](#banner). They require Kellnr 7.5.0 or newer; older versions ignore
+  them.
+
 #### Chart version 6.8.0
 
 - New optional setting `kellnr.oauth2.autoProvisionReadOnly`. See
@@ -243,6 +249,30 @@ kellnr:
   oauth2:
     autoProvisionUsers: true
     autoProvisionReadOnly: true
+```
+
+#### Banner
+
+Set `kellnr.banner` to show a notice to every web UI user under the header,
+for example for a maintenance window. With `kellnr.registry.authRequired`, only
+logged in users see it. Kellnr fails to start if the banner is enabled without
+a message.
+
+| Setting                    | Required | Description                                                                 | Default     |
+|----------------------------|----------|-----------------------------------------------------------------------------|-------------|
+| kellnr.banner.enabled      | No       | Show the banner.                                                            | null (false) |
+| kellnr.banner.title        | No       | Title shown above the message.                                              | null (none) |
+| kellnr.banner.message      | No       | Message in Markdown. Scripts, styles and forms are removed.                 | null ("")   |
+| kellnr.banner.severity     | No       | `info`, `warning`, `error` or `success`. Unset shows no icon.               | null (none) |
+| kellnr.banner.dismissible  | No       | Allow users to close the banner. It stays hidden in that browser until its content changes. | null (true) |
+
+```yaml
+kellnr:
+  banner:
+    enabled: true
+    title: "Maintenance window"
+    message: "Kellnr is read-only on **Saturday from 02:00 to 04:00**."
+    severity: warning
 ```
 
 #### Admin password and token

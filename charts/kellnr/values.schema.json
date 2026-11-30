@@ -77,6 +77,18 @@
             "connectionStringSecretRef": { "$ref": "#/definitions/secretRef" }
           }
         },
+        "banner": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": ["boolean", "null"] },
+            "title": { "type": ["string", "null"] },
+            "message": { "type": ["string", "null"] },
+            "severity": {
+              "enum": ["info", "warning", "error", "success", null]
+            },
+            "dismissible": { "type": ["boolean", "null"] }
+          }
+        },
         "webhooks": {
           "type": "object",
           "properties": {
