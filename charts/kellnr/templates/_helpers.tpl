@@ -383,6 +383,21 @@ KELLNR_OAUTH2__ENFORCED: {{ .Values.kellnr.oauth2.enforced | quote }}
 {{ if not (eq .Values.kellnr.oauth2.autoRedirect nil) }}
 KELLNR_OAUTH2__AUTO_REDIRECT: {{ .Values.kellnr.oauth2.autoRedirect | quote }}
 {{ end }}
+{{ if not (eq .Values.kellnr.banner.enabled nil) }}
+KELLNR_BANNER__ENABLED: {{ .Values.kellnr.banner.enabled | quote }}
+{{ end }}
+{{ if not (eq .Values.kellnr.banner.title nil) }}
+KELLNR_BANNER__TITLE: {{ .Values.kellnr.banner.title | quote }}
+{{ end }}
+{{ if not (eq .Values.kellnr.banner.message nil) }}
+KELLNR_BANNER__MESSAGE: {{ .Values.kellnr.banner.message | quote }}
+{{ end }}
+{{ if not (eq .Values.kellnr.banner.severity nil) }}
+KELLNR_BANNER__SEVERITY: {{ .Values.kellnr.banner.severity | quote }}
+{{ end }}
+{{ if not (eq .Values.kellnr.banner.dismissible nil) }}
+KELLNR_BANNER__DISMISSIBLE: {{ .Values.kellnr.banner.dismissible | quote }}
+{{ end }}
 {{ if not (eq .Values.kellnr.toolchain.enabled nil) }}
 KELLNR_TOOLCHAIN__ENABLED: {{ .Values.kellnr.toolchain.enabled | quote }}
 {{ end }}

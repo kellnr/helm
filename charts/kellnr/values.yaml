@@ -325,6 +325,17 @@ kellnr:
     # Skip the login page and redirect straight to the identity provider. Requires `enforced`.
     autoRedirect: null # false
 
+  # Notice shown to every web UI user under the header, for example for a
+  # maintenance window. The message is Markdown. Kellnr fails to start if the
+  # banner is enabled without a message. Requires Kellnr 7.5.0 or newer.
+  banner:
+    enabled: null # false
+    title: null # no title
+    message: null # ""
+    # "info", "warning", "error" or "success". Unset shows no icon.
+    severity: null
+    # Allow users to close the banner in their browser.
+    dismissible: null # true
   toolchain:
     enabled: false
     maxSize: 500
