@@ -1,0 +1,8 @@
+# Exercise the banner settings.
+kellnr:
+  banner:
+    enabled: true
+    title: "Maintenance window"
+    message: "Kellnr is read-only on **Saturday from 02:00 to 04:00**."
+    severity: "warning"
+    dismissible: false
