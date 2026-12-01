@@ -112,9 +112,23 @@ jobs:
       # released version aborts the job. Skipping leaves the existing release
       # untouched; the changes ship with the next version bump.
       - name: Run chart-releaser
+        id: cr
         uses: helm/chart-releaser-action@v1.7.0
         with:
           skip_existing: true
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           CR_GENERATE_RELEASE_NOTES: "true"
+
+      # The generated notes only list PRs in this repo, so an appVersion bump
+      # shows up as one "bump Kellnr" line. Add the Kellnr release notes too.
+      - name: Add Kellnr release notes
+        if: steps.cr.outputs.changed_charts != ''
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          CHANGED_CHARTS: "${{ steps.cr.outputs.changed_charts }}"
+        run: |
+          git fetch --tags --force
+          for chart in ${CHANGED_CHARTS//,/ }; do
+            .github/scripts/append-app-release-notes.sh "$chart"
+          done
