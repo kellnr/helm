@@ -1,0 +1,5 @@
+# Exercise the metrics settings.
+kellnr:
+  metrics:
+    enabled: true
+    token: "ci-metrics-token-0123456789abcdef0123456789"

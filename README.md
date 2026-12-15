@@ -56,6 +56,12 @@ helm upgrade kellnr kellnr/kellnr
 
 ### Upgrade Notes
 
+#### Chart version 6.12.0
+
+- New optional settings `kellnr.metrics.*` for Prometheus metrics. See
+  [Metrics](#metrics). They require Kellnr 7.6.0 or newer; older versions
+  ignore them.
+
 #### Chart version 6.10.0
 
 - New optional settings `kellnr.banner.*` for a notice in the web UI. See
@@ -274,6 +280,62 @@ kellnr:
     message: "Kellnr is read-only on **Saturday from 02:00 to 04:00**."
     severity: warning
 ```
+
+#### Metrics
+
+Set `kellnr.metrics.enabled` to serve Prometheus metrics at `/metrics` on the
+Kellnr port. The endpoint accepts only the metrics token, sent as
+`Authorization: Bearer <token>`. Kellnr fails to start if metrics are enabled
+without a token of at least 32 characters. Requires Kellnr 7.6.0 or newer.
+
+| Setting                            | Required | Description                                                                                  | Default          |
+|------------------------------------|----------|----------------------------------------------------------------------------------------------|------------------|
+| kellnr.metrics.enabled             | No       | Serve metrics at `/metrics`.                                                                 | null (false)     |
+| kellnr.metrics.token               | No       | Bearer token for `/metrics`, at least 32 characters.                                         | ""               |
+| kellnr.metrics.tokenSecretRef.name | No       | Name of an existing Secret with the token. Takes precedence over `kellnr.metrics.token`.     | ""               |
+| kellnr.metrics.tokenSecretRef.key  | No       | Key in that Secret.                                                                          | "metricsToken"   |
+
+```yaml
+kellnr:
+  metrics:
+    enabled: true
+    tokenSecretRef:
+      name: kellnr-metrics
+      key: metricsToken
+```
+
+To scrape the metrics with the Prometheus Operator, deploy a `ServiceMonitor`
+through `extraObjects`:
+
+```yaml
+kellnr:
+  metrics:
+    enabled: true
+    tokenSecretRef:
+      name: kellnr-metrics
+      key: metricsToken
+extraObjects:
+  - apiVersion: monitoring.coreos.com/v1
+    kind: ServiceMonitor
+    metadata:
+      name: kellnr
+    spec:
+      selector:
+        matchLabels:
+          app.kubernetes.io/name: kellnr
+          app.kubernetes.io/instance: "{{ .Release.Name }}"
+      endpoints:
+        - port: kellnr-api
+          path: /metrics
+          authorization:
+            type: Bearer
+            credentials:
+              name: kellnr-metrics
+              key: metricsToken
+```
+
+With a path prefix (`kellnr.origin.path`), the path is `<prefix>/metrics`. The
+endpoint is also reachable through the ingress and protected only by the token.
 
 #### Admin password and token
 

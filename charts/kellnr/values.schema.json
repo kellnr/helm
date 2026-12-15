@@ -89,6 +89,14 @@
             "dismissible": { "type": ["boolean", "null"] }
           }
         },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": ["boolean", "null"] },
+            "token": { "type": "string" },
+            "tokenSecretRef": { "$ref": "#/definitions/secretRef" }
+          }
+        },
         "webhooks": {
           "type": "object",
           "properties": {
