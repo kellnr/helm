@@ -336,6 +336,16 @@ kellnr:
     severity: null
     # Allow users to close the banner in their browser.
     dismissible: null # true
+  # Prometheus metrics at /metrics on the Kellnr port. Requires Kellnr 7.6.0 or newer.
+  # A scraper sends the token as "Authorization: Bearer <token>".
+  metrics:
+    enabled: null # false
+    # At least 32 characters. Kellnr fails to start if metrics are enabled without a token.
+    token: ""
+    # When `name` is set, it takes precedence over the inline `token` above.
+    tokenSecretRef:
+      name: ""
+      key: "metricsToken"
   toolchain:
     enabled: false
     maxSize: 500

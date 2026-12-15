@@ -116,6 +116,11 @@ spec:
             valueFrom:
               secretKeyRef: {{ toYaml .Values.kellnr.setup.adminTokenSecretRef | nindent 16 }}
           {{- end }}
+          {{- if .Values.kellnr.metrics.tokenSecretRef.name }}
+          - name: KELLNR_METRICS__TOKEN
+            valueFrom:
+              secretKeyRef: {{ toYaml .Values.kellnr.metrics.tokenSecretRef | nindent 16 }}
+          {{- end }}
           {{- if .Values.kellnr.s3.accessKeySecretRef.name }}
           - name: KELLNR_S3__ACCESS_KEY
             valueFrom:
