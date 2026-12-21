@@ -56,6 +56,12 @@ helm upgrade kellnr kellnr/kellnr
 
 ### Upgrade Notes
 
+#### Chart version 6.13.0
+
+- New optional setting `kellnr.registry.updateCheckEnabled`. See
+  [Registry settings](#registry-settings). It requires Kellnr 7.7.0 or newer;
+  older versions ignore it.
+
 #### Chart version 6.12.0
 
 - New optional settings `kellnr.metrics.*` for Prometheus metrics. See
@@ -437,6 +443,7 @@ data written by older images there must be made writable for uid 1000 first.
 |--------------------------------------|----------|----------------------------------------------------------------------------------------------|---------|
 | kellnr.registry.cacheMaxSize         | No       | Max total size of the in-memory crate cache in MB. `0` means only `cacheSize` limits it.     | null (0) |
 | kellnr.registry.sponsorLinksEnabled  | No       | Show links to sponsor Kellnr in the web UI and the startup log.                              | null (true) |
+| kellnr.registry.updateCheckEnabled   | No       | Ask api.github.com daily for a newer Kellnr release and link it in the web UI footer.        | null (true) |
 
 #### PostgreSQL connection string
 
