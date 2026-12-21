@@ -3,6 +3,16 @@ entries:
   kellnr:
   - apiVersion: v2
     appVersion: 7.7.0
+    created: "2026-12-21T13:02:42.630196876Z"
+    description: Helm chart for Kellnr, the free Rust Crate registry
+    digest: fb6b2798bda7bbdce8e222cad30e00990b783ac116692342270a702be8e2f80e
+    name: kellnr
+    type: application
+    urls:
+    - https://github.com/kellnr/helm/releases/download/kellnr-6.13.0/kellnr-6.13.0.tgz
+    version: 6.13.0
+  - apiVersion: v2
+    appVersion: 7.7.0
     created: "2026-12-21T12:55:36.714228796Z"
     description: Helm chart for Kellnr, the free Rust Crate registry
     digest: 4062243a76b3740bf7bd7969aeab1308dcff3969343807c16b18a22fa1ee5e91
@@ -1001,4 +1011,4 @@ entries:
     urls:
     - https://github.com/kellnr/helm/releases/download/kellnr-1.9.0/kellnr-1.9.0.tgz
     version: 1.9.0
-generated: "2026-12-21T12:55:36.714453875Z"
+generated: "2026-12-21T13:02:42.630505606Z"
