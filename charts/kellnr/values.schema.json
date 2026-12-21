@@ -67,7 +67,8 @@
           "type": "object",
           "properties": {
             "cacheMaxSize": { "type": ["integer", "null"], "minimum": 0 },
-            "sponsorLinksEnabled": { "type": ["boolean", "null"] }
+            "sponsorLinksEnabled": { "type": ["boolean", "null"] },
+            "updateCheckEnabled": { "type": ["boolean", "null"] }
           }
         },
         "postgres": {

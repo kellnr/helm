@@ -113,6 +113,9 @@ KELLNR_REGISTRY__CACHE_MAX_SIZE: {{ .Values.kellnr.registry.cacheMaxSize | int64
 {{ if not (eq .Values.kellnr.registry.sponsorLinksEnabled nil) }}
 KELLNR_REGISTRY__SPONSOR_LINKS_ENABLED: {{ .Values.kellnr.registry.sponsorLinksEnabled | quote }}
 {{ end }}
+{{ if not (eq .Values.kellnr.registry.updateCheckEnabled nil) }}
+KELLNR_REGISTRY__UPDATE_CHECK_ENABLED: {{ .Values.kellnr.registry.updateCheckEnabled | quote }}
+{{ end }}
 {{ if not (eq .Values.kellnr.registry.maxCrateSize nil) }}
 KELLNR_REGISTRY__MAX_CRATE_SIZE: {{ .Values.kellnr.registry.maxCrateSize | quote }}
 {{ end }}

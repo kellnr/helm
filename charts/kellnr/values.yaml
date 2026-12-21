@@ -169,6 +169,12 @@ kellnr:
     # Requires Kellnr 6.13.0 or newer.
     sponsorLinksEnabled: null # true
 
+    # Ask the GitHub API (api.github.com) for the latest Kellnr release at
+    # startup and once a day, and link a newer release in the web UI footer.
+    # Set to false without internet access or to make no outbound request.
+    # Requires Kellnr 7.7.0 or newer.
+    updateCheckEnabled: null # true
+
     # Used to sign the session cookie. Must be at least 64 characters.
     # Recommended for multi-replica setups so all replicas share the same key
     # (otherwise users are logged out when routed to a different replica).

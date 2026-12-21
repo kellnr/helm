@@ -1,7 +1,9 @@
-# Exercise the crate cache size, sponsor links and webhook proxy settings.
+# Exercise the crate cache size, sponsor links, update check and webhook proxy
+# settings.
 kellnr:
   registry:
     cacheMaxSize: 500
     sponsorLinksEnabled: false
+    updateCheckEnabled: false
   webhooks:
     ignoreEnvProxy: true
